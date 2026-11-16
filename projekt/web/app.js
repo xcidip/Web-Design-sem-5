@@ -968,12 +968,13 @@ function renderCreators() {
   DOM.creatorsGrid.innerHTML = '';
 
   const creators = (appData.performers || []).filter(c => {
-    // Role filter
+    // Role filter (case-insensitive)
     if (state.selectedCreatorRole !== 'all') {
-      if (state.selectedCreatorRole === 'Režisér' && !c.role.includes('Režis')) return false;
-      if (state.selectedCreatorRole === 'Studio' && !c.role.includes('Studio')) return false;
-      if (state.selectedCreatorRole === '3D' && !c.role.includes('3D') && !c.role.includes('VFX')) return false;
-      if (state.selectedCreatorRole === 'Audio' && !c.role.includes('Zvuk') && !c.role.includes('Audio') && !c.role.includes('Hud')) return false;
+      const role = (c.role || '').toLowerCase();
+      if (state.selectedCreatorRole === 'Režisér' && !role.includes('režis')) return false;
+      if (state.selectedCreatorRole === 'Studio' && !role.includes('studi')) return false;
+      if (state.selectedCreatorRole === '3D' && !role.includes('3d') && !role.includes('vfx')) return false;
+      if (state.selectedCreatorRole === 'Audio' && !role.includes('zvuk') && !role.includes('audio') && !role.includes('hud')) return false;
       if (state.selectedCreatorRole === 'Česko' && c.country !== 'Česko') return false;
     }
 
