@@ -880,6 +880,8 @@ function createProgramCardElement(it) {
         ${isReserved ? '✓ Rezervováno' : 'Detail & Slot →'}
       </button>
     </div>
+
+    <button type="button" class="program-card-hit" aria-label="Detail: ${it.title}"></button>
   `;
 
   card.querySelector(`#btn-toggle-sched-${it.id}`).addEventListener('click', (e) => {
@@ -893,7 +895,7 @@ function createProgramCardElement(it) {
     openItemDetail(it.id);
   });
 
-  card.addEventListener('click', () => {
+  card.querySelector(`.program-card-hit`).addEventListener('click', () => {
     openItemDetail(it.id);
   });
 
