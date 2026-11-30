@@ -1,7 +1,7 @@
 # Zpráva o postupu – Vstupenky, osobní rozvrh a dokončení webu
 
 **Projekt:** CHROMASYNC VR FILM FESTIVAL 2026\
-**Předmět:** Web Design (5. semestr) – závěrečné odevzdání\
+**Předmět:** Web Design (5. semestr)\
 **Období:** 13.–30. listopadu 2026\
 **Výstupní složka webu:** [`projekt/web/`](web/) (spustitelné přímo v prohlížeči i přes lokální HTTP server)
 
@@ -34,13 +34,12 @@ Web má pět stránek a používá HTML, CSS a JavaScript. Festivalový program 
 
 ## 3. Co se proti předchozí verzi změnilo a proč
 
-1. **Dokumentace a licence** – Doplnil jsem README s popisem webu a návodem ke spuštění a přidal licenci MIT.
-2. **Role tvůrců** – Hodnoty rolí se při filtrování porovnávají bez ohledu na velikost písmen. Záznamy se stejnou rolí se tak zobrazují společně i při rozdílném zápisu v datech.
-3. **Programové karty a navigace** – Nové rozložení odděluje metadata, anotaci a akce. V hlavičce jsem upravil rozestupy navigačních položek.
-4. **Dokončení návštěvnických scénářů** – Přibyly vstupenky, věkový filtr, export rozvrhu a rozšířené informace pro návštěvníky. V datech dostal *Kybernetický únik* haptickou vestu bHaptics, aby se zobrazil při kombinaci filtrů Matrix Arena a Haptika. *Rodinné nedělní dopoledne* nově končí v 10:00, kdy začíná *Symbióza lesních hub*. Obě položky lze přidat do rozvrhu bez časové kolize.
-5. **Přenos rozvrhu z lokálních stránek** – Prohlížeč může při otevření z disku oddělit úložiště jednotlivých HTML stránek. Navigace proto přenáší aktuální výběr mezi lokálními stránkami. Současně byl v popisu Matrix Areny opraven překlep v názvu bHaptics.
-6. **Plán areálu a panel rozvrhu** – Klikací mapu jsem přepracoval na schéma pavilonů. V panelu rozvrhu jsem změnil rozložení a přidal možnost otevřít detail uložené projekce.
-7. **Odolnější práce se stavem** – Při načítání uložených dat se kontroluje jejich očekávaný typ, import sdíleného rozvrhu filtruje neznámé identifikátory a odstraňuje duplicity. Hodnoty vkládané do HTML šablon procházejí escapováním. Při změně rozvrhu se aktualizují příslušná tlačítka v katalogu i v kurátorském výběru.
+1. **Role tvůrců** – Hodnoty rolí se při filtrování porovnávají bez ohledu na velikost písmen. Záznamy se stejnou rolí se tak zobrazují společně i při rozdílném zápisu v datech.
+2. **Programové karty a navigace** – Nové rozložení odděluje metadata, anotaci a akce. V hlavičce jsem upravil rozestupy navigačních položek.
+3. **Dokončení návštěvnických scénářů** – Přibyly vstupenky, věkový filtr, export rozvrhu a rozšířené informace pro návštěvníky. V datech dostal *Kybernetický únik* haptickou vestu bHaptics, aby se zobrazil při kombinaci filtrů Matrix Arena a Haptika. *Rodinné nedělní dopoledne* nově končí v 10:00, kdy začíná *Symbióza lesních hub*. Obě položky lze přidat do rozvrhu bez časové kolize.
+4. **Přenos rozvrhu z lokálních stránek** – Prohlížeč může při otevření z disku oddělit úložiště jednotlivých HTML stránek. Navigace proto přenáší aktuální výběr mezi lokálními stránkami. Současně byl v popisu Matrix Areny opraven překlep v názvu bHaptics.
+5. **Plán areálu a panel rozvrhu** – Klikací mapu jsem přepracoval na schéma pavilonů. V panelu rozvrhu jsem změnil rozložení a přidal možnost otevřít detail uložené projekce.
+6. **Odolnější práce se stavem** – Při načítání uložených dat se kontroluje jejich očekávaný typ, import sdíleného rozvrhu filtruje neznámé identifikátory a odstraňuje duplicity. Hodnoty vkládané do HTML šablon procházejí escapováním. Při změně rozvrhu se aktualizují příslušná tlačítka v katalogu i v kurátorském výběru.
 
 ---
 
