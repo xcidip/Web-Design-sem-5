@@ -273,6 +273,14 @@ function initGlobalNavigation() {
 
   // URL query parameter routing (e.g. ?day=2, ?stage=..., ?schedule=...)
   const urlParams = new URLSearchParams(window.location.search);
+  // file:// storage can be isolated per HTML file. Carry the exact selection
+  // between local pages, including an empty selection after clearing it.
+  if (window.location.protocol === 'file:' && urlParams.has('localSchedule')) {
+    const validIds = new Set((appData.program_items || []).map(item => item.id));
+    state.mySchedule = [...new Set(urlParams.get('localSchedule')
+      .split(',')
+      .filter(id => validIds.has(id)))];
+  }
   if (urlParams.has('day')) {
     state.selectedDay = urlParams.get('day');
   }
@@ -302,7 +310,8 @@ function initGlobalNavigation() {
 
     // The imported schedule is now persisted locally; remove it from the address bar.
     try {
-      const cleanUrl = window.location.pathname + window.location.hash;
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete('schedule');
       window.history.replaceState({}, '', cleanUrl);
     } catch (error) {
       console.info('Adresu s importovaným rozvrhem nelze vyčistit (file://).');
@@ -323,6 +332,32 @@ function updateScheduleBadge() {
   } catch (error) {
     console.warn('Rozvrh se nepodařilo uložit do localStorage.', error);
   }
+  syncLocalScheduleLinks();
+}
+
+function syncLocalScheduleLinks() {
+  if (window.location.protocol !== 'file:') return;
+
+  const currentUrl = new URL(window.location.href);
+  const selection = state.mySchedule.join(',');
+  // Keep refreshes in sync with additions, removals and clearing the drawer.
+  currentUrl.searchParams.set('localSchedule', selection);
+  try {
+    window.history.replaceState(null, '', currentUrl.href);
+  } catch (error) {
+    console.info('Adresu s lokálním rozvrhem nelze aktualizovat.', error);
+  }
+
+  document.querySelectorAll('a[href]').forEach(link => {
+    const target = new URL(link.href, currentUrl);
+    // Only transfer to HTML pages belonging to this copy of the website.
+    if (target.protocol !== 'file:' ||
+        target.pathname.slice(0, target.pathname.lastIndexOf('/') + 1) !==
+          currentUrl.pathname.slice(0, currentUrl.pathname.lastIndexOf('/') + 1) ||
+        !target.pathname.endsWith('.html')) return;
+    target.searchParams.set('localSchedule', selection);
+    link.href = target.href;
+  });
 }
 
 /* --- SCHEDULE DRAWER & COLLISION DETECTION ALGORITHM --- */
