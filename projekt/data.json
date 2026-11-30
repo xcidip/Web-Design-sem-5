@@ -1529,11 +1529,11 @@
       "stage_id": "stage-matrix-6dof",
       "performer_ids": [
         "perf-33",
-        "perf-17"
+c        "perf-17"
       ],
-      "description": "Společný zážitek pro dva návštěvníky: máte 20 minut na dešifrování anomálie v kvantovém reaktoru před zhroucením času.",
-      "vr_hardware": "HTC Vive Focus 3 Co-location",
-      "interaction_type": "Multiplayer 6DOF Room-scale",
+      "description": "Společný zážitek pro dva návštěvníky s haptickými vestami bHaptics: máte 20 minut na dešifrování anomálie v kvantovém reaktoru před zhroucením času.",
+      "vr_hardware": "HTC Vive Focus 3 + bHaptics TactSuit X40",
+      "interaction_type": "Multiplayer 6DOF Room-scale & Haptics",
       "capacity": 30,
       "reservation_required": true,
       "age_recommendation": "12+"
@@ -1838,8 +1838,8 @@
       "day": 3,
       "date": "2026-10-25",
       "start_time": "09:30",
-      "end_time": "10:15",
-      "duration_minutes": 45,
+      "end_time": "10:00",
+      "duration_minutes": 30,
       "stage_id": "stage-dome-alpha",
       "performer_ids": [
         "perf-13",

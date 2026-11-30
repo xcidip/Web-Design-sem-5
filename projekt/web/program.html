@@ -57,12 +57,12 @@
 
       <!-- Header Actions -->
       <div class="header-actions" style="display: flex; align-items: center; gap: 0.75rem;">
-        <button class="btn-schedule-drawer-toggle" id="btn-open-schedule-drawer" aria-label="Otevřít můj osobní rozvrh">
+        <button type="button" class="btn-schedule-drawer-toggle" id="btn-open-schedule-drawer" aria-label="Můj rozvrh, 0 položek – otevřít osobní rozvrh">
           <span class="icon">🔖</span>
           <span class="label">Můj rozvrh</span>
           <span class="badge" id="schedule-counter">0</span>
         </button>
-        <a href="prakticke-info.html#tickets-pricing" class="btn btn-primary"
+        <a href="vstupenky.html" class="btn btn-primary"
           style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">
           <span class="icon">🎟️</span> Vstupenky
         </a>
@@ -76,7 +76,7 @@
     </div>
 
     <!-- MOBILE NAVIGATION MENU (HAMBURGER DRAWER) -->
-    <nav class="mobile-nav-menu" id="mobile-nav-menu" aria-label="Mobilní navigace" aria-hidden="true">
+    <nav class="mobile-nav-menu" id="mobile-nav-menu" aria-label="Mobilní navigace" inert>
       <div class="mobile-nav-inner">
         <div class="mobile-nav-links">
           <a href="index.html" class="mobile-nav-link">
@@ -111,7 +111,7 @@
             <span>Můj rozvrh</span>
             <span class="badge" id="schedule-counter-mobile">0</span>
           </button>
-          <a href="prakticke-info.html#tickets-pricing" class="btn btn-primary mobile-nav-tickets-btn">
+          <a href="vstupenky.html" class="btn btn-primary mobile-nav-tickets-btn">
             <span class="icon">🎟️</span> Vstupenky
           </a>
         </div>
@@ -128,7 +128,7 @@
       <div class="container">
         <!-- Section Header -->
         <div class="section-heading-block">
-          <span class="section-tag-label">Harmonogram & Filtrování</span>
+          <span class="section-tag-label">Harmonogram &amp; Filtrování</span>
           <h1 class="section-heading">Festivalový <span class="text-gradient">program 2026</span></h1>
           <p class="section-lead">
             60 programových děl ve 4 scénách během 3 festivalových dnů. Využijte filtry podle dnů, scén či technologií,
@@ -140,21 +140,21 @@
         <div class="program-toolbar">
           <!-- Day Selector Tabs -->
           <div class="day-tabs-row" role="tablist" aria-label="Výběr festivalového dne">
-            <button class="day-tab active" data-day="all" role="tab" aria-selected="true">
+            <button type="button" class="day-tab active" data-day="all" role="tab" aria-selected="true">
               <span class="tab-code">Vše</span>
               <span class="tab-title">Celý festival (60)</span>
             </button>
-            <button class="day-tab" data-day="1" role="tab" aria-selected="false">
+            <button type="button" class="day-tab" data-day="1" role="tab" aria-selected="false">
               <span class="tab-code">PÁ 23.10.</span>
-              <span class="tab-title">Den 1: Zahájení & Vize</span>
+              <span class="tab-title">Den 1: Zahájení &amp; Vize</span>
             </button>
-            <button class="day-tab" data-day="2" role="tab" aria-selected="false">
+            <button type="button" class="day-tab" data-day="2" role="tab" aria-selected="false">
               <span class="tab-code">SO 24.10.</span>
               <span class="tab-title">Den 2: Velká sobota</span>
             </button>
-            <button class="day-tab" data-day="3" role="tab" aria-selected="false">
+            <button type="button" class="day-tab" data-day="3" role="tab" aria-selected="false">
               <span class="tab-code">NE 25.10.</span>
-              <span class="tab-title">Den 3: Finále & Ceny</span>
+              <span class="tab-title">Den 3: Finále &amp; Ceny</span>
             </button>
           </div>
 
@@ -166,7 +166,7 @@
               <input type="search" id="program-search-input"
                 placeholder="Hledat film, tvůrce, téma (např. 'Haptika', 'Kybernetický', 'Dokument')..."
                 aria-label="Vyhledávání v programu">
-              <button class="btn-clear-search" id="btn-clear-search" aria-label="Vymazat text vyhledávání">✕</button>
+              <button type="button" class="btn-clear-search" id="btn-clear-search" aria-label="Vymazat text vyhledávání">✕</button>
             </div>
 
             <!-- Stage Filter -->
@@ -175,9 +175,9 @@
               <select id="filter-stage-select" aria-label="Filtrovat podle scény">
                 <option value="all">Všechny scény (4)</option>
                 <option value="stage-dome-alpha">Dome Alpha (Spatial HoloCinema)</option>
-                <option value="stage-matrix-6dof">Matrix Arena (6DOF & Haptika)</option>
-                <option value="stage-neon-creators">Neon Stage (Creators & Masterclasses)</option>
-                <option value="stage-oasis-chill">Oasis Hub (Ambient & Sensory)</option>
+                <option value="stage-matrix-6dof">Matrix Arena (6DOF &amp; Haptika)</option>
+                <option value="stage-neon-creators">Neon Stage (Creators &amp; Masterclasses)</option>
+                <option value="stage-oasis-chill">Oasis Hub (Ambient &amp; Sensory)</option>
               </select>
             </div>
 
@@ -185,36 +185,51 @@
             <div class="filter-select-wrapper">
               <label for="filter-tech-select" class="sr-only">Technologie / Formát</label>
               <select id="filter-tech-select" aria-label="Filtrovat podle technologie">
-                <option value="all">Všechny technologie / formáty</option>
+                <option value="all">Všechny technologie</option>
                 <option value="6dof">6DOF Volný pohyb v prostoru</option>
-                <option value="haptic">Haptická vesta & dotek</option>
+                <option value="haptic">Haptická vesta &amp; dotek</option>
                 <option value="360">360° 3D Stereoskopický film</option>
                 <option value="visionpro">Apple Vision Pro / Hand-tracking</option>
-                <option value="talk">Přednáška & Masterclass</option>
+                <option value="talk">Přednáška &amp; Masterclass</option>
+              </select>
+            </div>
+
+            <!-- Age Filter -->
+            <div class="filter-select-wrapper">
+              <label for="filter-age-select" class="sr-only">Věkové doporučení</label>
+              <select id="filter-age-select" aria-label="Filtrovat podle věkového doporučení">
+                <option value="all">Všechny věkové kategorie</option>
+                <option value="family">Rodiny &amp; děti (do 12 let)</option>
+                <option value="6+">6+</option>
+                <option value="8+">8+</option>
+                <option value="10+">10+</option>
+                <option value="12+">12+</option>
+                <option value="15+">15+</option>
+                <option value="18+">18+</option>
               </select>
             </div>
           </div>
 
-          <!-- Fast Quick-Pills & View Mode Switcher -->
+          <!-- Fast Quick-Pills &amp; View Mode Switcher -->
           <div
             style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.5rem;">
             <div class="quick-pills-bar" id="quick-pills-bar" style="margin-bottom: 0;">
               <span class="pills-title">Rychlé filtry:</span>
-              <button class="quick-pill" data-pill="haptic">🦺 Haptika</button>
-              <button class="quick-pill" data-pill="6dof">🕹️ 6DOF</button>
-              <button class="quick-pill" data-pill="sci-fi">🚀 Sci-Fi</button>
-              <button class="quick-pill" data-pill="kids">👶 Rodina & Děti</button>
-              <button class="quick-pill" data-pill="cz">🇨🇿 Česká tvorba</button>
+              <button type="button" class="quick-pill" data-pill="haptic">🦺 Haptika</button>
+              <button type="button" class="quick-pill" data-pill="6dof">🕹️ 6DOF</button>
+              <button type="button" class="quick-pill" data-pill="sci-fi">🚀 Sci-Fi</button>
+              <button type="button" class="quick-pill" data-pill="kids">👶 Rodina &amp; Děti</button>
+              <button type="button" class="quick-pill" data-pill="cz">🇨🇿 Česká tvorba</button>
             </div>
 
             <!-- View Mode Switcher -->
             <div class="view-mode-toggle" role="radiogroup" aria-label="Režim zobrazení programu">
               <button type="button" class="btn-view-toggle active" id="btn-view-grid"
-                aria-label="Zobrazit jako mřížku karet">
+                aria-label="Mřížka – zobrazit jako mřížku karet">
                 <span>🗂️ Mřížka</span>
               </button>
               <button type="button" class="btn-view-toggle" id="btn-view-timeline"
-                aria-label="Zobrazit jako časovou osu podle hodin">
+                aria-label="Časová osa – zobrazit jako časovou osu podle hodin">
                 <span>⏱️ Časová osa</span>
               </button>
             </div>
@@ -224,11 +239,12 @@
           <div class="filter-status-row" style="margin-top: 1rem;">
             <span class="results-counter" id="results-count-text" aria-live="polite">Zobrazeno 60 programových
               položek</span>
-            <button class="btn-reset-filters-text" id="btn-reset-filters">Obnovit všechny filtry</button>
+            <button type="button" class="btn-reset-filters-text" id="btn-reset-filters">Obnovit všechny filtry</button>
           </div>
         </div>
 
         <!-- Program Items Grid (Mřížka karet) -->
+        <h2 class="sr-only">Seznam programových položek</h2>
         <div class="program-grid" id="program-items-grid" aria-live="polite">
           <!-- Dynamically populated via app.js -->
         </div>
@@ -243,7 +259,7 @@
           <div class="empty-icon">🛰️</div>
           <h3>Žádná vystoupení neodpovídají zadaným filtrům</h3>
           <p>Zkuste upravit hledaný výraz nebo resetovat výběr scény a technologie.</p>
-          <button class="btn btn-glass" id="btn-empty-reset">Zobrazit kompletní program</button>
+          <button type="button" class="btn btn-glass" id="btn-empty-reset">Zobrazit kompletní program</button>
         </div>
       </div>
     </section>
@@ -262,6 +278,7 @@
         <a href="program.html">Program</a>
         <a href="tvurci.html">Tvůrci</a>
         <a href="index.html#stages-section">Scény</a>
+        <a href="vstupenky.html">Vstupenky</a>
         <a href="prakticke-info.html">Praktické info</a>
       </div>
     </div>
@@ -281,7 +298,7 @@
       <div class="dialog-content">
         <div class="dialog-specs-grid">
           <div class="spec-cell">
-            <span class="cell-label">📅 Den & Čas</span>
+            <span class="cell-label">📅 Den &amp; Čas</span>
             <span class="cell-val" id="dialog-meta-time">Den 1 | 10:30 – 11:00</span>
           </div>
           <div class="spec-cell">
@@ -304,7 +321,7 @@
         </div>
 
         <div class="dialog-creators-section">
-          <h3>Zapojení tvůrci & režie</h3>
+          <h3>Zapojení tvůrci &amp; režie</h3>
           <div class="creators-chips-row" id="dialog-creators-list"></div>
         </div>
 
@@ -318,8 +335,15 @@
             <span class="booking-status-badge" id="dialog-capacity-badge">Zbývá 14 míst</span>
           </div>
 
+          <p class="booking-note hidden" id="dialog-no-reservation-note">
+            🎟️ Pro tuto položku není rezervace nutná – vstup je volný v rámci kapacity sálu.
+          </p>
+
           <form id="reservation-form" class="booking-form">
             <input type="hidden" id="reserve-item-id">
+            <select id="reserve-device" aria-label="Preferované VR zařízení" required>
+              <option value="">Načítám dostupná zařízení…</option>
+            </select>
             <div class="form-inputs-row">
               <input type="text" id="reserve-user-name" placeholder="Vaše jméno a příjmení" required>
               <input type="email" id="reserve-user-email" placeholder="Váš e-mail" required>
@@ -363,7 +387,7 @@
 
       <div class="dialog-content">
         <div class="dialog-desc-section">
-          <h3>Biografie & Tvůrčí zázemí</h3>
+          <h3>Biografie &amp; Tvůrčí zázemí</h3>
           <p id="creator-dialog-bio">Životopis tvůrce...</p>
         </div>
 
@@ -380,7 +404,7 @@
   </dialog>
 
   <!-- PERSONAL SCHEDULE DRAWER (INTERAKTIVNÍ FUNKCE 2: ROZVRH S DETEKCÍ KOLIZÍ) -->
-  <aside class="schedule-drawer" id="schedule-drawer" aria-labelledby="drawer-heading" aria-hidden="true">
+  <aside class="schedule-drawer" id="schedule-drawer" aria-labelledby="drawer-heading" inert>
     <div class="drawer-backdrop" id="drawer-overlay"></div>
     <div class="drawer-content-pane">
       <div class="drawer-header-row">
@@ -406,8 +430,10 @@
       </div>
 
       <div class="drawer-foot-actions">
-        <button class="btn btn-glass" id="btn-clear-my-schedule">Vyprázdnit rozvrh</button>
-        <button class="btn btn-primary" id="btn-export-schedule">Exportovat / Tisk</button>
+        <button type="button" class="btn btn-glass" id="btn-clear-my-schedule">Vyprázdnit</button>
+        <button type="button" class="btn btn-glass" id="btn-export-ical">📅 iCal</button>
+        <button type="button" class="btn btn-glass" id="btn-copy-schedule-link">🔗 Sdílet</button>
+        <button type="button" class="btn btn-primary" id="btn-export-schedule">🖨️ Tisk / PDF</button>
       </div>
     </div>
   </aside>

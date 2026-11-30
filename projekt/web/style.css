@@ -293,6 +293,19 @@
     font-weight: 800;
     padding: 0.1rem 0.45rem;
     border-radius: var(--radius-full);
+    flex: 0 0 auto;
+  }
+
+  @media (min-width: 1400px) {
+    .header-actions .btn-schedule-drawer-toggle .label {
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 1399px) {
+    .header-actions .btn-schedule-drawer-toggle .label {
+      display: none;
+    }
   }
 
   /* ==========================================================================
@@ -2055,7 +2068,8 @@
     gap: 0.5rem;
   }
 
-  .booking-form input {
+  .booking-form input,
+  .booking-form select {
     background: rgba(8, 9, 20, 0.8);
     border: 1px solid var(--border-subtle);
     color: #fff;
@@ -2065,7 +2079,8 @@
     min-height: 40px;
   }
 
-  .booking-form input:focus {
+  .booking-form input:focus,
+  .booking-form select:focus {
     outline: none;
     border-color: var(--neon-cyan);
   }
@@ -3194,3 +3209,773 @@
     flex-direction: column;
     gap: 1.5rem;
   }
+@media (max-width: 360px) {
+  .header-inner {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+
+  .logo-text {
+    font-size: 1.05rem;
+  }
+
+  .logo-edition {
+    font-size: 0.6rem;
+  }
+
+  .header-actions {
+    gap: 0.35rem !important;
+  }
+}
+
+/* ==========================================================================
+   V4 REVIEW-READY ADDITIONS
+   Tickets checkout, interactive venue map, schedule tools, 3D exploded view
+   ========================================================================== */
+
+.hidden {
+  display: none !important;
+}
+
+/* Four ticket cards: 1 / 2 / 4 responsive columns */
+@media (min-width: 768px) {
+  .tickets-grid.tickets-grid-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .tickets-grid.tickets-grid-four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.tickets-grid-four .ticket-card {
+  padding: 2rem 1.35rem;
+}
+
+.tickets-grid-four .ticket-title {
+  font-size: 1.2rem;
+}
+
+.tickets-grid-four .ticket-price {
+  font-size: 1.85rem;
+}
+
+/* Tickets page: checkout layout */
+.tickets-page-section {
+  padding-top: 2rem;
+}
+
+.purchase-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .purchase-layout {
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.75fr);
+  }
+}
+
+.purchase-main {
+  min-width: 0;
+}
+
+.purchase-card {
+  background: rgba(14, 17, 38, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  backdrop-filter: blur(14px);
+}
+
+@media (min-width: 768px) {
+  .purchase-card {
+    padding: 2rem;
+  }
+}
+
+.purchase-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+}
+
+.purchase-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin-top: 0.15rem;
+  accent-color: var(--neon-cyan);
+  flex: 0 0 auto;
+}
+
+.purchase-submit {
+  width: 100%;
+  margin-top: 1.25rem;
+  min-height: 50px;
+  font-size: 1rem;
+}
+
+.form-note {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.75rem;
+  line-height: 1.45;
+}
+
+.order-summary-card {
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.08), rgba(14, 17, 38, 0.9));
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  position: sticky;
+  top: 6rem;
+}
+
+.summary-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin: 0.6rem 0 1.15rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+}
+
+.summary-row span {
+  color: var(--text-muted);
+}
+
+.summary-row strong {
+  text-align: right;
+  color: var(--text-primary);
+}
+
+.summary-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-top: 1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.summary-total-row strong {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--neon-cyan);
+}
+
+.summary-note {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 1rem;
+  line-height: 1.5;
+}
+
+.summary-link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--neon-cyan);
+  text-decoration: none;
+}
+
+.summary-link:hover {
+  text-decoration: underline;
+}
+
+.order-success {
+  background: rgba(0, 255, 170, 0.07);
+  border: 1px solid var(--neon-green);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.order-success-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.order-success h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.order-success > p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.order-code-box {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 1.25rem 0;
+  padding: 0.9rem 1.4rem;
+  background: rgba(8, 9, 20, 0.8);
+  border: 1px dashed var(--neon-cyan);
+  border-radius: var(--radius-md);
+}
+
+.order-code-box span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.order-code-box strong {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  color: var(--neon-cyan);
+  letter-spacing: 0.04em;
+}
+
+.order-details {
+  max-width: 460px;
+  margin: 0 auto 1.25rem;
+  text-align: left;
+  background: rgba(8, 9, 20, 0.55);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+.order-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  font-size: 0.83rem;
+}
+
+.order-details span {
+  color: var(--text-muted);
+}
+
+.order-details strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.order-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.ticket-notes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+@media (min-width: 768px) {
+  .ticket-notes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Reservation note for items without slot booking */
+.booking-note {
+  font-size: 0.82rem;
+  color: var(--neon-green);
+  background: rgba(0, 255, 170, 0.07);
+  border: 1px dashed rgba(0, 255, 170, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Schedule drawer action buttons */
+.drawer-foot-actions {
+  flex-wrap: wrap;
+}
+
+.drawer-foot-actions .btn {
+  flex: 1 1 auto;
+  min-height: 42px;
+  font-size: 0.8rem;
+  padding-left: 0.7rem;
+  padding-right: 0.7rem;
+}
+
+/* Interactive schematic venue map */
+.venue-plan {
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  background: rgba(8, 9, 20, 0.55);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.venue-plan-corridor {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.35rem;
+  margin-bottom: 0.75rem;
+  border: 1px dashed rgba(0, 240, 255, 0.28);
+  border-radius: var(--radius-full);
+}
+
+.venue-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.venue-plan-node {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+  text-align: left;
+  padding: 0.75rem 0.85rem;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.venue-plan-node strong {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+}
+
+.venue-plan-node > span:last-child {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.venue-node-code {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.venue-plan-node:hover,
+.venue-plan-node[aria-pressed="true"] {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.09);
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.14);
+}
+
+.venue-plan-hint {
+  margin-top: 0.65rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.pavilion-item.is-highlighted {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.08);
+  box-shadow: 0 0 22px rgba(0, 240, 255, 0.12);
+}
+
+/* Press kit row */
+.press-kit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  text-align: left;
+}
+
+.press-kit-row strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.press-kit-row p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Countdown ended / live states */
+.countdown-ended {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: var(--radius-md);
+  background: rgba(0, 240, 255, 0.06);
+}
+
+.countdown-ended strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--neon-cyan);
+}
+
+.countdown-ended span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.countdown-live {
+  border-color: var(--neon-green);
+  background: rgba(0, 255, 170, 0.08);
+}
+
+.countdown-live strong {
+  color: var(--neon-green);
+}
+
+/* Exploded headset view */
+.btn-explode-headset {
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  min-height: 38px;
+}
+
+.hmd-part-label {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--neon-cyan);
+  background: rgba(8, 9, 20, 0.85);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-radius: var(--radius-full);
+  padding: 0.18rem 0.45rem;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+.label-lens { top: 17%; left: 6%; }
+.label-sensor { top: 44%; right: 4%; }
+.label-strap { bottom: 12%; left: 12%; }
+
+.headset-orb.exploded .hmd-part-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.headset-orb.exploded .vr-visor {
+  transform: translateZ(24px) scale(1.04);
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.5);
+}
+
+.headset-orb.exploded .vr-sensor.sensor-l {
+  transform: translate(-16px, -10px);
+}
+
+.headset-orb.exploded .vr-sensor.sensor-r {
+  transform: translate(16px, -10px);
+}
+
+.headset-orb.exploded .vr-light-stripe {
+  transform: translateY(14px);
+}
+
+.vr-visor,
+.vr-sensor,
+.vr-light-stripe {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Program age filter row on wider screens */
+@media (min-width: 640px) and (max-width: 767px) {
+  .filter-controls-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-controls-row .search-box-wrapper {
+    grid-column: 1 / -1;
+  }
+
+  .filter-controls-row .filter-select-wrapper:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .filter-controls-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .filter-controls-row .search-box-wrapper {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .filter-controls-row {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+
+  .filter-controls-row .search-box-wrapper {
+    grid-column: auto;
+  }
+}
+
+/* Larger focus target for links inside cards */
+.creator-card-hit:focus-visible,
+.program-card-hit:focus-visible {
+  outline-offset: -3px;
+}
+
+/* About section */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+    gap: 3rem;
+  }
+}
+
+.about-copy p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.about-copy .section-heading {
+  text-align: left;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.about-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+}
+
+.about-stats-card {
+  background: linear-gradient(180deg, rgba(121, 40, 202, 0.18), rgba(14, 17, 38, 0.92));
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+}
+
+.about-stats-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.about-stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.about-stat:last-child {
+  border-bottom: none;
+}
+
+.about-stat strong {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--neon-cyan);
+}
+
+.about-stat span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* Newsletter */
+.newsletter-card {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  background: radial-gradient(circle at top, rgba(0, 240, 255, 0.12), rgba(14, 17, 38, 0.92) 65%);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .newsletter-card {
+    padding: 2.5rem 2rem;
+  }
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+@media (min-width: 560px) {
+  .newsletter-form {
+    flex-direction: row;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+  }
+}
+
+.newsletter-form input {
+  background: rgba(8, 9, 20, 0.85);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  outline: none;
+  min-height: 46px;
+}
+
+.newsletter-form input:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+}
+
+.newsletter-msg {
+  min-height: 1.25rem;
+  margin-top: 0.85rem;
+  font-size: 0.85rem;
+  color: var(--neon-green);
+}
+
+.newsletter-note {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+/* Real festival teaser video */
+.showreel-video-wrap {
+  max-width: 900px;
+  margin: 2rem auto 0;
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  border-radius: var(--radius-lg);
+  padding: 0.4rem;
+  background: rgba(0, 240, 255, 0.05);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), 0 0 28px rgba(0, 240, 255, 0.12);
+}
+
+.showreel-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--radius-lg) - 4px);
+  background: #000;
+}
+
+.showreel-caption {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.75rem;
+}
+
+/* Headset click pulse (photon wave) */
+.headset-orb.pulse::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border: 2px solid var(--neon-cyan);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: orbPhotonPulse 0.9s ease-out forwards;
+}
+
+@keyframes orbPhotonPulse {
+  from {
+    transform: scale(0.72);
+    opacity: 0.95;
+  }
+  to {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headset-orb.pulse::after {
+    animation: none;
+  }
+}

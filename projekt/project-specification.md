@@ -251,9 +251,8 @@ Místo fádních základních barev web využívá hluboké kosmické pozadí s 
 
 ## 7. Datová základna a struktura databáze
 
-Datový podklad projektu je připraven ve dvou plně ekvivalentních a validovaných formátech podle zadání:
+Datový podklad projektu je připraven v optimalizovaném formátu podle zadání:
 - **JSON formát:** [`data.json`](file:///Users/rafaelprokop/Documents/Projects/Web%20Design%20sem%205/data.json) – optimalizovaný pro přímou konzumaci v moderním webovém prohlížeči a Vanilla JavaScriptu.
-- **XML formát:** [`data.xml`](file:///Users/rafaelprokop/Documents/Projects/Web%20Design%20sem%205/data.xml) – validní XML struktura ověřená nástrojem `xmllint` pro případné zpracování XML procesory či XSLT transformacemi.
 
 Všechny vazby jsou normalizované, referenčně integritní, konzistentní a jednoznačné.
 
@@ -276,7 +275,7 @@ Všechny vazby jsou normalizované, referenčně integritní, konzistentní a je
 
 ## 8. Plán realizace v dalších fázích projektu
 
-1. **Fáze 1 (Aktuální výstup – Cvičení 2):** Projektová specifikace ([`project-specification.md`](file:///Users/rafaelprokop/Documents/Projects/Web%20Design%20sem%205/project-specification.md)) a datová základna ([`data.json`](file:///Users/rafaelprokop/Documents/Projects/Web%20Design%20sem%205/data.json) / [`data.xml`](file:///Users/rafaelprokop/Documents/Projects/Web%20Design%20sem%205/data.xml)).
+1. **Fáze 1 (Aktuální výstup – Cvičení 2):** Projektová specifikace ([`project-specification.md`](file:///Users/rafaelprokop/Documents/Projects/Web%20Design%20sem%205/project-specification.md)) a datová základna ([`data.json`](file:///Users/rafaelprokop/Documents/Projects/Web%20Design%20sem%205/data.json)).
 2. **Fáze 2 (Informační struktura & Wireframing):** Příprava HTML šablony s responzivní strukturou a CSS design systémem tokenů.
 3. **Fáze 3 (Interaktivní vývoj & Komponenty):** Dynamické načítání `data.json`, implementace vyhledávání, filtrování, časové osy a funkce „Můj program“.
 4. **Fáze 4 (Vizuální WOW efekt & 3D / Mikroanimace):** Nasazení 3D prvků, mikrointerakcí, přístupnosti (a11y) a SEO optimalizace.

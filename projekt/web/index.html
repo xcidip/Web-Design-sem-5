@@ -57,12 +57,12 @@
 
       <!-- Header Actions -->
       <div class="header-actions" style="display: flex; align-items: center; gap: 0.75rem;">
-        <button class="btn-schedule-drawer-toggle" id="btn-open-schedule-drawer" aria-label="Otevřít můj osobní rozvrh">
+        <button type="button" class="btn-schedule-drawer-toggle" id="btn-open-schedule-drawer" aria-label="Můj rozvrh, 0 položek – otevřít osobní rozvrh">
           <span class="icon">🔖</span>
           <span class="label">Můj rozvrh</span>
           <span class="badge" id="schedule-counter">0</span>
         </button>
-        <a href="#tickets-section" class="btn btn-primary" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">
+        <a href="vstupenky.html" class="btn btn-primary" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">
           <span class="icon">🎟️</span> Vstupenky
         </a>
         <button type="button" class="btn-hamburger" id="btn-hamburger" aria-label="Otevřít hlavní menu"
@@ -75,7 +75,7 @@
     </div>
 
     <!-- MOBILE NAVIGATION MENU (HAMBURGER DRAWER) -->
-    <nav class="mobile-nav-menu" id="mobile-nav-menu" aria-label="Mobilní navigace" aria-hidden="true">
+    <nav class="mobile-nav-menu" id="mobile-nav-menu" aria-label="Mobilní navigace" inert>
       <div class="mobile-nav-inner">
         <div class="mobile-nav-links">
           <a href="index.html" class="mobile-nav-link active" aria-current="page">
@@ -110,7 +110,7 @@
             <span>Můj rozvrh</span>
             <span class="badge" id="schedule-counter-mobile">0</span>
           </button>
-          <a href="#tickets-section" class="btn btn-primary mobile-nav-tickets-btn">
+          <a href="vstupenky.html" class="btn btn-primary mobile-nav-tickets-btn">
             <span class="icon">🎟️</span> Vstupenky
           </a>
         </div>
@@ -136,7 +136,7 @@
           </div>
 
           <!-- Live Countdown Timer -->
-          <div class="countdown-wrapper" id="festival-countdown" aria-label="Odpočet do zahájení festivalu">
+          <div class="countdown-wrapper" id="festival-countdown" role="timer" aria-label="Odpočet do zahájení festivalu">
             <div class="countdown-box">
               <span class="countdown-num" id="countdown-days">00</span>
               <span class="countdown-lbl">Dní</span>
@@ -177,7 +177,7 @@
               <span>3D Zkušebna zorného pole</span>
               <span class="icon">✨</span>
             </a>
-            <a href="#tickets-section" class="btn btn-glass">
+            <a href="vstupenky.html" class="btn btn-glass">
               <span>Koupit vstupenku</span>
               <span class="icon">🎟️</span>
             </a>
@@ -197,7 +197,7 @@
             <div class="metric-divider"></div>
             <div class="metric-item">
               <span class="metric-val">60</span>
-              <span class="metric-label">Tvůrců & studií</span>
+              <span class="metric-label">Tvůrců &amp; studií</span>
             </div>
             <div class="metric-divider"></div>
             <div class="metric-item">
@@ -220,10 +220,17 @@
                 <div class="vr-light-stripe"></div>
               </div>
             </div>
+            <span class="hmd-part-label label-lens">Pancake čočky 8K</span>
+            <span class="hmd-part-label label-sensor">6DOF senzory</span>
+            <span class="hmd-part-label label-strap">Haptic pásek</span>
             <span class="orb-tag tag-top">Spatial Audio 64ch</span>
-            <span class="orb-tag tag-bottom">6DOF Room-scale & Haptics</span>
+            <span class="orb-tag tag-bottom">6DOF Room-scale &amp; Haptics</span>
           </div>
           <p class="orb-note">💡 Pohybujte kurzorem / dotykem pro rotaci headsetu</p>
+          <button type="button" class="btn btn-glass btn-explode-headset" id="btn-explode-headset"
+            aria-pressed="false">
+            <span>🧩</span> Rozložit komponenty
+          </button>
         </div>
       </div>
     </section>
@@ -257,7 +264,7 @@
       <div class="container">
         <div class="section-heading-block">
           <span class="section-tag-label">Prostory a hardware</span>
-          <h2 class="section-heading">Festivalové <span class="text-gradient">scény & pavilony</span></h2>
+          <h2 class="section-heading">Festivalové <span class="text-gradient">scény &amp; pavilony</span></h2>
           <p class="section-lead">
             Čtyři specializované zóny v Křižíkových pavilonech na Výstavišti Praha, každá vybavená specifickou VR
             technologií.
@@ -267,6 +274,51 @@
         <div class="stages-grid" id="stages-grid">
           <!-- Dynamically populated via app.js -->
         </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+          <a href="prakticke-info.html#venue-map" class="btn btn-glass" style="display: inline-flex; font-size: 0.95rem;">
+            🗺️ Zobrazit interaktivní mapu areálu →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section about-section" id="about-section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy">
+            <span class="section-tag-label">O festivalu</span>
+            <h2 class="section-heading" style="text-align:left; margin-left:0;">Čtvrtý ročník festivalu, který <span class="text-gradient">obklopí diváka</span></h2>
+            <p>
+              CHROMASYNC je mezinárodní festival virtuální reality, 360° stereoskopické kinematografie,
+              prostorového vyprávění a interaktivních 6DOF zážitků. Čtvrtý ročník přiváží 60 děl od 60 tvůrců
+              a studií z 32 zemí do Křižíkových pavilonů na Výstavišti Praha.
+            </p>
+            <p>
+              Festival propojuje filmové umění, herní mechaniky, prostorový zvuk a haptické technologie. Vedle
+              projekcí nabízí masterclasses, industry panely, rodinné dopoledne i relaxační Oasis Hub. Cílem je
+              zpřístupnit imerzivní média široké veřejnosti bez technických bariér.
+            </p>
+            <div class="about-genres">
+              <span class="spec-badge">Sci-Fi &amp; Cyberpunk</span>
+              <span class="spec-badge">Imerzivní dokument</span>
+              <span class="spec-badge">6DOF hry</span>
+              <span class="spec-badge">Generativní AI</span>
+              <span class="spec-badge">Animovaný VR film</span>
+              <span class="spec-badge">Spatial Audio</span>
+            </div>
+            <a href="prakticke-info.html" class="btn btn-glass" style="margin-top:1rem;">Praktické informace &amp; FAQ →</a>
+          </div>
+          <aside class="about-stats-card" aria-label="Festival v číslech">
+            <h3>Festival v číslech</h3>
+            <div class="about-stat"><strong>60</strong><span>programových děl</span></div>
+            <div class="about-stat"><strong>60</strong><span>tvůrců a studií</span></div>
+            <div class="about-stat"><strong>4</strong><span>imerzivní scény</span></div>
+            <div class="about-stat"><strong>120</strong><span>VR headsetů</span></div>
+            <div class="about-stat"><strong>4 500</strong><span>očekávaných návštěvníků</span></div>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -275,7 +327,7 @@
       <div class="container">
         <div class="section-heading-block">
           <span class="section-tag-label">Interaktivní simulátor</span>
-          <h2 class="section-heading">Zkušebna imerze & <span class="text-gradient">FOV Simulátor</span></h2>
+          <h2 class="section-heading">Zkušebna imerze &amp; <span class="text-gradient">FOV Simulátor</span></h2>
           <p class="section-lead">
             Otestujte si přímo v prohlížeči rozdíl mezi 360° filmem a plným 6DOF pohybem v prostoru se simulací
             haptických vjemů.
@@ -296,15 +348,15 @@
             <p class="panel-desc">Přepínejte technologie a sledujte reakci virtuálního prostoru na pohyb:</p>
 
             <div class="sim-buttons-stack">
-              <button class="btn-sim-mode active" id="btn-mode-6dof" data-mode="6dof">
+              <button type="button" class="btn-sim-mode active" id="btn-mode-6dof" data-mode="6dof">
                 <span class="sim-title">6DOF Room-scale</span>
                 <span class="sim-desc">Volný pohyb tělem a rozhlížení ve 3D mřížce (Matrix Arena)</span>
               </button>
-              <button class="btn-sim-mode" id="btn-mode-3dof" data-mode="3dof">
+              <button type="button" class="btn-sim-mode" id="btn-mode-3dof" data-mode="3dof">
                 <span class="sim-title">3DOF 360° Cinema</span>
                 <span class="sim-desc">Pouze rotace hlavy ze statického sedadla (Dome Alpha)</span>
               </button>
-              <button class="btn-sim-mode" id="btn-mode-ambient" data-mode="ambient">
+              <button type="button" class="btn-sim-mode" id="btn-mode-ambient" data-mode="ambient">
                 <span class="sim-title">Ambient Spatial Audio</span>
                 <span class="sim-desc">Binaurální šíření zvukových vln v prostoru (Oasis Hub)</span>
               </button>
@@ -312,8 +364,14 @@
 
             <div class="haptic-box">
               <span class="haptic-label">Haptický impuls (TactSuit):</span>
-              <button class="btn btn-glass" id="btn-test-haptic">📳 Spustit haptický test</button>
+              <button type="button" class="btn btn-glass" id="btn-test-haptic">📳 Spustit haptický test</button>
               <span class="haptic-msg" id="haptic-feedback-msg"></span>
+            </div>
+
+            <div class="haptic-box audio-demo-box">
+              <span class="haptic-label">Spatial audio (Web Audio):</span>
+              <button type="button" class="btn btn-glass" id="btn-test-spatial-audio">🎧 Přehrát binaurální ukázku</button>
+              <span class="haptic-msg" id="spatial-audio-msg"></span>
             </div>
           </div>
         </div>
@@ -324,7 +382,7 @@
     <section class="section tickets-section" id="tickets-section">
       <div class="container">
         <div class="section-heading-block">
-          <span class="section-tag-label">Vstupenky & Akreditace</span>
+          <span class="section-tag-label">Vstupenky &amp; Akreditace</span>
           <h2 class="section-heading">Festivalové <span class="text-gradient">pasy</span></h2>
           <p class="section-lead">
             Garantovaný přístup na festivalové scény, do 6DOF arény a možnost online rezervace časových slotů na
@@ -332,7 +390,7 @@
           </p>
         </div>
 
-        <div class="tickets-grid">
+        <div class="tickets-grid tickets-grid-four">
           <!-- 1-Day Pass -->
           <article class="ticket-card">
             <h3 class="ticket-title">1-Denní Pas</h3>
@@ -343,7 +401,20 @@
               <li><span>✓</span> Vstup do 3D Sensory zóny Oasis Hub</li>
               <li><span>✓</span> Ochranná jednorázová maska zdarma</li>
             </ul>
-            <a href="program.html" class="btn btn-glass">Vybrat den v programu</a>
+            <a href="vstupenky.html?pass=day" class="btn btn-glass">Vybrat den v programu</a>
+          </article>
+
+          <!-- Family Day Pass -->
+          <article class="ticket-card">
+            <h3 class="ticket-title">Rodinný denní pas</h3>
+            <div class="ticket-price">1 990 Kč <span class="ticket-price-sub">/ rodina / den</span></div>
+            <ul class="ticket-features-list">
+              <li><span>✓</span> 2 dospělí + 2 děti do 15 let</li>
+              <li><span>✓</span> Děti do 6 let zdarma</li>
+              <li><span>✓</span> Rodinný výběr dětských projekcí</li>
+              <li><span>✓</span> Rezervace 4 headsetů na den</li>
+            </ul>
+            <a href="vstupenky.html?pass=family&amp;day=3" class="btn btn-glass">Koupit rodinný pas</a>
           </article>
 
           <!-- 3-Day All Access Pass (Featured) -->
@@ -357,12 +428,12 @@
               <li><span>✓</span> Přístup na slavnostní zakončení a předávání cen</li>
               <li><span>✓</span> Speciální balíček festivalového merche</li>
             </ul>
-            <a href="program.html" class="btn btn-primary btn-glow">Rezervovat All-Access</a>
+            <a href="vstupenky.html?pass=full" class="btn btn-primary btn-glow">Rezervovat All-Access</a>
           </article>
 
           <!-- VIP Industry Pass -->
           <article class="ticket-card">
-            <h3 class="ticket-title">VIP & Industry Pass</h3>
+            <h3 class="ticket-title">VIP &amp; Industry Pass</h3>
             <div class="ticket-price">4 990 Kč <span class="ticket-price-sub">/ all-inclusive</span></div>
             <ul class="ticket-features-list">
               <li><span>✓</span> Vstup na veškeré Masterclasses a Industry panely</li>
@@ -383,16 +454,39 @@
           <span class="section-tag-label">Video ochutnávka</span>
           <h2 class="section-heading">Oficiální <span class="text-gradient">festivalový trailer</span></h2>
           <p class="section-lead">
-            Podívejte se na sestřih oceněných děl ze Sundance XR a Benátky Immersive, které uvidíte na CHROMASYNC 2026.
+            Podívejte se na oficiální motion teaser 4. ročníku festivalu – rychlou ochutnávku atmosféry
+            CHROMASYNC 2026.
           </p>
         </div>
 
-        <div class="showreel-player-box" id="showreel-player-box" role="button" tabindex="0"
-          aria-label="Spustit oficiální festivalový trailer">
-          <div class="showreel-play-btn" aria-hidden="true">▶</div>
-          <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-secondary);">
-            Kliknutím spustíte 4K ukázku s prostorovým zvukem Spatial Audio
+        <div class="showreel-video-wrap">
+          <video class="showreel-video" id="showreel-video" controls preload="metadata"
+            poster="assets/chromasync-teaser-poster.jpg" playsinline>
+            <source src="assets/chromasync-teaser.mp4" type="video/mp4">
+            Váš prohlížeč nepodporuje přehrávání videa.
+            <a href="assets/chromasync-teaser.mp4">Stáhnout teaser</a>.
+          </video>
+        </div>
+        <p class="showreel-caption">Oficiální motion teaser CHROMASYNC 2026 · 12 s · bez zvuku</p>
+      </div>
+    </section>
+  <!-- NEWSLETTER SECTION -->
+    <section class="section newsletter-section" id="newsletter">
+      <div class="container">
+        <div class="newsletter-card">
+          <span class="section-tag-label">Festivalový newsletter</span>
+          <h2 class="section-heading">Nenechte si ujít <span class="text-gradient">program a předprodej</span></h2>
+          <p class="section-lead" style="margin-bottom:1.25rem;">
+            Přihlaste se k odběru novinek o programu, hostech a uvolněných rezervacích. Žádný spam, pouze
+            festivalové informace.
           </p>
+          <form id="newsletter-form" class="newsletter-form">
+            <label for="newsletter-email" class="sr-only">E-mailová adresa</label>
+            <input type="email" id="newsletter-email" placeholder="vas@email.cz" autocomplete="email" required>
+            <button type="submit" class="btn btn-primary btn-glow">Odebírat novinky</button>
+          </form>
+          <p class="newsletter-msg" id="newsletter-msg" role="status" aria-live="polite"></p>
+          <p class="newsletter-note">Demo formulář: e-mail zůstává pouze v tomto prohlížeči.</p>
         </div>
       </div>
     </section>
@@ -409,10 +503,12 @@
       </div>
       <div class="footer-links">
         <a href="index.html">Domů</a>
+        <a href="index.html#about-section">O festivalu</a>
         <a href="program.html">Program</a>
         <a href="tvurci.html">Tvůrci</a>
-        <a href="#stages-section">Scény & Pavilony</a>
-        <a href="prakticke-info.html">Praktické info & FAQ</a>
+        <a href="#stages-section">Scény &amp; Pavilony</a>
+        <a href="vstupenky.html">Vstupenky</a>
+        <a href="prakticke-info.html">Praktické info &amp; FAQ</a>
       </div>
     </div>
   </footer>
@@ -431,7 +527,7 @@
       <div class="dialog-content">
         <div class="dialog-specs-grid">
           <div class="spec-cell">
-            <span class="cell-label">📅 Den & Čas</span>
+            <span class="cell-label">📅 Den &amp; Čas</span>
             <span class="cell-val" id="dialog-meta-time">Den 1 | 10:30 – 11:00</span>
           </div>
           <div class="spec-cell">
@@ -454,7 +550,7 @@
         </div>
 
         <div class="dialog-creators-section">
-          <h3>Zapojení tvůrci & režie</h3>
+          <h3>Zapojení tvůrci &amp; režie</h3>
           <div class="creators-chips-row" id="dialog-creators-list"></div>
         </div>
 
@@ -468,8 +564,15 @@
             <span class="booking-status-badge" id="dialog-capacity-badge">Zbývá 14 míst</span>
           </div>
 
+          <p class="booking-note hidden" id="dialog-no-reservation-note">
+            🎟️ Pro tuto položku není rezervace nutná – vstup je volný v rámci kapacity sálu.
+          </p>
+
           <form id="reservation-form" class="booking-form">
             <input type="hidden" id="reserve-item-id">
+            <select id="reserve-device" aria-label="Preferované VR zařízení" required>
+              <option value="">Načítám dostupná zařízení…</option>
+            </select>
             <div class="form-inputs-row">
               <input type="text" id="reserve-user-name" placeholder="Vaše jméno a příjmení" required>
               <input type="email" id="reserve-user-email" placeholder="Váš e-mail" required>
@@ -513,7 +616,7 @@
 
       <div class="dialog-content">
         <div class="dialog-desc-section">
-          <h3>Biografie & Tvůrčí zázemí</h3>
+          <h3>Biografie &amp; Tvůrčí zázemí</h3>
           <p id="creator-dialog-bio">Životopis tvůrce...</p>
         </div>
 
@@ -530,7 +633,7 @@
   </dialog>
 
   <!-- PERSONAL SCHEDULE DRAWER (INTERAKTIVNÍ FUNKCE 2: ROZVRH S DETEKCÍ KOLIZÍ) -->
-  <aside class="schedule-drawer" id="schedule-drawer" aria-labelledby="drawer-heading" aria-hidden="true">
+  <aside class="schedule-drawer" id="schedule-drawer" aria-labelledby="drawer-heading" inert>
     <div class="drawer-backdrop" id="drawer-overlay"></div>
     <div class="drawer-content-pane">
       <div class="drawer-header-row">
@@ -556,8 +659,10 @@
       </div>
 
       <div class="drawer-foot-actions">
-        <button class="btn btn-glass" id="btn-clear-my-schedule">Vyprázdnit rozvrh</button>
-        <button class="btn btn-primary" id="btn-export-schedule">Exportovat / Tisk</button>
+        <button type="button" class="btn btn-glass" id="btn-clear-my-schedule">Vyprázdnit</button>
+        <button type="button" class="btn btn-glass" id="btn-export-ical">📅 iCal</button>
+        <button type="button" class="btn btn-glass" id="btn-copy-schedule-link">🔗 Sdílet</button>
+        <button type="button" class="btn btn-primary" id="btn-export-schedule">🖨️ Tisk / PDF</button>
       </div>
     </div>
   </aside>
