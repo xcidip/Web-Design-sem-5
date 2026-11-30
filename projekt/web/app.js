@@ -78,7 +78,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (DOM.programGrid) initProgramPage();
   if (DOM.creatorsGrid) initCreatorsPage();
   if (DOM.contactForm) initContactForm();
-  if (DOM.venuePlan) initVenueMap();
   if (DOM.ticketForm) initTicketPage();
   if (DOM.btnExplodeHeadset) initExplodedHeadset();
   if (document.getElementById('btn-test-spatial-audio')) initSpatialAudioDemo();
@@ -155,8 +154,6 @@ function cacheDOMElements() {
   // Practical / Contact Form Elements
   DOM.contactForm = document.getElementById('festival-contact-form');
   DOM.newsletterForm = document.getElementById('newsletter-form');
-  DOM.venuePlan = document.getElementById('venue-plan');
-  DOM.venueNodes = document.querySelectorAll('.venue-plan-node');
 
   // Homepage 3D Lab extras
   DOM.btnExplodeHeadset = document.getElementById('btn-explode-headset');
@@ -527,10 +524,10 @@ function renderScheduleDrawerItems() {
   if (items.length === 0) {
     DOM.drawerScheduleContainer.innerHTML = `
       <div class="empty-schedule-box">
-        <span class="empty-icon">🔖</span>
-        <h4>Váš rozvrh je zatím prázdný</h4>
+        <span class="empty-icon" aria-hidden="true">🔖</span>
+        <h3>Váš rozvrh je zatím prázdný</h3>
         <p>V programu klikněte na „+ Do rozvrhu“ u vybraných filmů či vystoupení.</p>
-        <a href="program.html" class="btn btn-primary" style="margin-top:1rem;">Otevřít program</a>
+        <a href="program.html" class="btn btn-primary">Otevřít program</a>
       </div>
     `;
     if (DOM.collisionAlertBox) DOM.collisionAlertBox.classList.add('hidden');
@@ -548,7 +545,16 @@ function renderScheduleDrawerItems() {
     }
   }
 
+  let currentDay;
   items.forEach(it => {
+    if (it.day !== currentDay) {
+      currentDay = it.day;
+      const heading = document.createElement('h3');
+      heading.className = 'drawer-day-heading';
+      heading.textContent = `Den ${currentDay}`;
+      DOM.drawerScheduleContainer.appendChild(heading);
+    }
+
     const stage = (appData.stages || []).find(s => s.id === it.stage_id) || { name: it.stage_id };
     const hasReservation = Boolean(state.reservations[it.id]);
     const reservationCode = state.reservations[it.id]?.code;
@@ -557,10 +563,10 @@ function renderScheduleDrawerItems() {
     el.className = 'drawer-schedule-item';
     el.innerHTML = `
       <div class="item-head">
-        <span class="item-time">Den ${it.day} | ${it.start_time} – ${it.end_time}</span>
-        <button class="btn-remove-item" data-id="${it.id}" aria-label="Odstranit ${it.title} z rozvrhu" title="Odebrat z rozvrhu">✕</button>
+        <span class="item-time">${it.start_time} – ${it.end_time}</span>
+        <button type="button" class="btn-remove-item" title="Odebrat z rozvrhu">✕</button>
       </div>
-      <h3 class="item-title">${it.title}</h3>
+      <h4 class="item-title"><button type="button" class="drawer-item-detail">${it.title}</button></h4>
       <div class="item-stage">📍 ${stage.name}</div>
       <div class="item-meta-row">
         <span class="item-spec">${it.vr_hardware}</span>
@@ -568,7 +574,9 @@ function renderScheduleDrawerItems() {
       </div>
     `;
 
-    el.querySelector('.btn-remove-item').addEventListener('click', (e) => {
+    const removeButton = el.querySelector('.btn-remove-item');
+    removeButton.setAttribute('aria-label', `Odstranit ${it.title} z rozvrhu`);
+    removeButton.addEventListener('click', (e) => {
       e.stopPropagation();
       toggleScheduleItem(it.id);
       renderScheduleDrawerItems();
@@ -1452,31 +1460,6 @@ function initExplodedHeadset() {
   });
 }
 
-/* --- INTERACTIVE SCHEMATIC VENUE MAP --- */
-function initVenueMap() {
-  if (!DOM.venuePlan || !DOM.venueNodes.length) return;
-
-  DOM.venueNodes.forEach(node => {
-    node.addEventListener('click', () => {
-      const stageId = node.dataset.venue;
-      const target = document.getElementById(`pavilion-${stageId}`);
-      if (!target) return;
-
-      DOM.venueNodes.forEach(n => n.setAttribute('aria-pressed', 'false'));
-      node.setAttribute('aria-pressed', 'true');
-
-      document.querySelectorAll('.pavilion-item.is-highlighted').forEach(el => el.classList.remove('is-highlighted'));
-      target.classList.add('is-highlighted');
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-      const stage = (appData.stages || []).find(s => s.id === stageId);
-      if (stage) {
-        showToast(`📍 ${stage.name.split(':')[0]} · ${stage.location_hint || 'Křižíkovy pavilony'} · kapacita ${stage.capacity} osob`);
-      }
-    });
-  });
-}
-
 /* --- SPATIAL AUDIO DEMO (Web Audio API) --- */
 function initSpatialAudioDemo() {
   const button = document.getElementById('btn-test-spatial-audio');
@@ -1540,14 +1523,22 @@ function initFovSimulator() {
   const canvas = DOM.fovCanvas;
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
+  if (!ctx) return;
 
   let mouseX = 0;
   let mouseY = 0;
+  let visible = false;
+  let frameId = null;
+
+  function requestRender() {
+    if (frameId === null) frameId = requestAnimationFrame(renderSim);
+  }
 
   canvas.addEventListener('mousemove', (e) => {
     const rect = canvas.getBoundingClientRect();
     mouseX = (e.clientX - rect.left) / rect.width - 0.5;
     mouseY = (e.clientY - rect.top) / rect.height - 0.5;
+    if (state.simMode !== 'ambient') requestRender();
   });
 
   const btn6dof = document.getElementById('btn-mode-6dof');
@@ -1562,6 +1553,7 @@ function initFovSimulator() {
     if (mode === '3dof') btn3dof?.classList.add('active');
     if (mode === 'ambient') btnAmbient?.classList.add('active');
     if (hudMode) hudMode.textContent = `Mód: ${label}`;
+    requestRender();
   };
 
   btn6dof?.addEventListener('click', () => setMode('6dof', '6DOF Room-scale'));
@@ -1596,6 +1588,7 @@ function initFovSimulator() {
   }
 
   function renderSim(time) {
+    frameId = null;
     ctx.fillStyle = '#080914';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -1654,9 +1647,14 @@ function initFovSimulator() {
       }
     });
 
-    requestAnimationFrame(renderSim);
+    if (visible && state.simMode === 'ambient') requestRender();
   }
 
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) requestRender();
+  });
+  observer.observe(canvas);
   renderSim(0);
 }
 
@@ -1665,38 +1663,36 @@ function initAmbientCanvas() {
   const canvas = document.getElementById('ambient-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
+  if (!ctx) return;
 
   const stars = [];
   for (let i = 0; i < 40; i++) {
     stars.push({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
+      x: Math.random(),
+      y: Math.random(),
       r: Math.random() * 1.5 + 0.5,
-      alpha: Math.random() * 0.5 + 0.2,
-      speed: Math.random() * 0.2 + 0.05
+      alpha: Math.random() * 0.5 + 0.2
     });
   }
 
-  function loop() {
+  function drawStars() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     stars.forEach(s => {
-      s.y -= s.speed;
-      if (s.y < 0) s.y = canvas.height;
       ctx.fillStyle = `rgba(0, 240, 255, ${s.alpha})`;
       ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
       ctx.fill();
     });
-    requestAnimationFrame(loop);
   }
-  loop();
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    drawStars();
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
 }
 
 /* --- TICKETS / CHECKOUT PAGE --- */
